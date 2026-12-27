@@ -87,9 +87,9 @@ footer{text-align:center;padding:25px;color:var(--muted)}
     <div class="card">
       <label class="setting-label">📖 পড়ার ধরন নির্বাচন করুন</label>
       <select id="readerMode" onchange="changeReaderMode(this.value)">
-        <option value="all">আরবি + বাংলা উচ্চারণ + বাংলা অর্থ</option>
+        <option value="all">আরবি + বাংলা উচ্চারণ (যদি থাকে) + বাংলা অর্থ</option>
         <option value="arabic">শুধু আরবি</option>
-        <option value="pronunciation">শুধু বাংলা উচ্চারণ</option>
+        <option value="pronunciation">শুধু বাংলা উচ্চারণ (যদি থাকে)</option>
         <option value="meaning">শুধু বাংলা অর্থ</option>
       </select>
       <button class="action" onclick="playAllArabic()">▶ পুরো সূরা আরবিতে শুনুন</button>
@@ -117,7 +117,7 @@ footer{text-align:center;padding:25px;color:var(--muted)}
     <div class="card">
       <h3>ঘুমানোর দোয়া</h3>
       <div class="arabic">بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا</div>
-      <p class="translation">বাংলা উচ্চারণ: বিসমিকা আল্লাহুম্মা আমুতু ওয়া আহইয়া।</p>
+      <p class="translation">বাংলা উচ্চারণ: বিসমিকা আল্লাহুম্মা আমুতু ওয়া আহইয়া।</p>
       <p class="translation">অর্থ: হে আল্লাহ! আপনার নামেই আমি মৃত্যুবরণ করি এবং জীবিত হই।</p>
       <button class="action secondary" onclick="speakBangla('হে আল্লাহ! আপনার নামেই আমি মৃত্যুবরণ করি এবং জীবিত হই।')">🔊 অর্থ শুনুন</button>
     </div>
@@ -131,7 +131,7 @@ footer{text-align:center;padding:25px;color:var(--muted)}
     <div class="card">
       <h3>ঘর থেকে বের হওয়ার দোয়া</h3>
       <div class="arabic">بِسْمِ اللَّهِ تَوَكَّلْتُ عَلَى اللَّهِ</div>
-      <p class="translation">বাংলা উচ্চারণ: বিসমিল্লাহি তাওয়াক্কালতু আলাল্লাহ।</p>
+      <p class="translation">বাংলা উচ্চারণ: বিসমিল্লাহি তাওয়াক্কালতু আলাল্লাহ।</p>
       <p class="translation">অর্থ: আল্লাহর নামে বের হচ্ছি, আল্লাহর ওপর ভরসা করলাম।</p>
       <button class="action secondary" onclick="speakBangla('আল্লাহর নামে বের হচ্ছি, আল্লাহর ওপর ভরসা করলাম।')">🔊 অর্থ শুনুন</button>
     </div>
@@ -402,35 +402,10 @@ async function loadExternalPronunciation() {
   } catch (e) {}
 }
 
-function enToBanglaPhonetic(text) {
-  if (!text) return "";
-  let s = text.toLowerCase();
-  const multi = [
-    ["kh", "খ"], ["gh", "গ"], ["sh", "শ"], ["th", "থ"], ["dh", "য"],
-    ["aa", "আ"], ["ee", "ঈ"], ["oo", "ঊ"], ["ai", "আই"], ["au", "আউ"]
-  ];
-  for (const [k, v] of multi) s = s.split(k).join(v);
-  const single = {
-    a: "আ", b: "ব", c: "ক", d: "দ", e: "এ", f: "ফ", g: "গ", h: "হ",
-    i: "ই", j: "জ", k: "ক", l: "ল", m: "ম", n: "ন", o: "ও", p: "প",
-    q: "ক্ব", r: "র", s: "স", t: "ত", u: "উ", v: "ভ", w: "ও", x: "ক্স",
-    y: "ইয়", z: "য", "'": "’", "-": "-"
-  };
-  return s.replace(/[a-z'-]/g, ch => single[ch] ?? ch);
-}
-
-function getBanglaPronunciation(surah, ayahNumber, translitEn) {
-  if (surah === 1 && FATIHA_BN[ayahNumber]) {
-    return { text: FATIHA_BN[ayahNumber], isApprox: false };
-  }
+function getBanglaPronunciation(surah, ayahNumber) {
+  if (surah === 1 && FATIHA_BN[ayahNumber]) return FATIHA_BN[ayahNumber];
   const key = surah + ":" + ayahNumber;
-  if (externalPronunciation[key]) {
-    return { text: externalPronunciation[key], isApprox: false };
-  }
-  if (translitEn) {
-    return { text: enToBanglaPhonetic(translitEn), isApprox: true };
-  }
-  return { text: "", isApprox: false };
+  return externalPronunciation[key] || "";
 }
 
 async function loadSurahs() {
@@ -476,13 +451,12 @@ async function loadSurah(n) {
   el("readerStatus").textContent = "আয়াত লোড হচ্ছে...";
   el("ayahList").innerHTML = "";
   try {
-    const d = await getData(API + "/surah/" + n + "/editions/quran-uthmani,bn.bengali,ar.alafasy,en.transliteration");
-    const ar = d[0].ayahs, bn = d[1].ayahs, au = d[2].ayahs, tr = d[3]?.ayahs || [];
+    const d = await getData(API + "/surah/" + n + "/editions/quran-uthmani,bn.bengali,ar.alafasy");
+    const ar = d[0].ayahs, bn = d[1].ayahs, au = d[2].ayahs;
     currentAyahs = ar.map((a, i) => ({
       arabic: a.text,
       bangla: bn[i]?.text || "",
       audio: au[i]?.audio || "",
-      translitEn: tr[i]?.text || "",
       number: a.numberInSurah,
       surah: n
     }));
@@ -513,17 +487,20 @@ function renderAyahs() {
     }
 
     if (readingMode === "all" || readingMode === "pronunciation") {
-      const pron = getBanglaPronunciation(a.surah, a.number, a.translitEn);
-      if (pron.text) {
+      const bnPron = getBanglaPronunciation(a.surah, a.number);
+      if (bnPron) {
         const h = document.createElement("p");
         h.className = "small-note";
-        h.textContent = pron.isApprox
-          ? "বাংলা উচ্চারণ (আনুমানিক — যাচাইকৃত কেরাতের জন্য আরবি দেখুন)"
-          : "বাংলা উচ্চারণ";
+        h.textContent = "বাংলা উচ্চারণ";
         const p = document.createElement("p");
         p.className = "pronunciation-text";
-        p.textContent = pron.text;
+        p.textContent = bnPron;
         d.append(h, p);
+      } else if (readingMode === "pronunciation") {
+        const p = document.createElement("p");
+        p.className = "small-note";
+        p.textContent = "এই আয়াতের যাচাইকৃত বাংলা উচ্চারণ এখনো যুক্ত করা হয়নি।";
+        d.appendChild(p);
       }
     }
 
