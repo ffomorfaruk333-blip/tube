@@ -8,38 +8,238 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f5f7f2;color:#183c2d;font-family:Arial,sans-serif}
-header{background:#103d30;color:white;padding:25px 18px;text-align:center}
+header{background:#103d30;color:white;padding:20px;text-align:center}
 header h1{color:#f2d58b;margin:5px}
-header p{margin:8px}
-main{padding:18px;max-width:650px;margin:auto}
-.welcome{background:#18543f;color:white;padding:24px;border-radius:18px;text-align:center}
+main{padding:16px;max-width:700px;margin:auto}
+.welcome{background:#18543f;color:white;padding:22px;border-radius:18px;text-align:center}
 .welcome h2{color:#f2d58b}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
-.item{background:white;border-radius:15px;padding:22px 10px;text-align:center;box-shadow:0 3px 12px #0000000c}
-.item span{font-size:30px}
-.item h3{font-size:16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.item{background:white;border:0;border-radius:15px;padding:22px 8px;text-align:center;box-shadow:0 3px 12px #0001;color:#183c2d;cursor:pointer}
+.item span{font-size:32px}
+.item h3{font-size:15px}
+.item:active{transform:scale(.97)}
+button{background:#18543f;color:white;border:0;padding:11px 16px;border-radius:9px;cursor:pointer;margin:4px}
+.back{background:#d9e8dc;color:#103d30}
+.page{display:none;margin-top:18px}
+.page.active{display:block}
+.card{background:white;padding:15px;border-radius:13px;margin:10px 0;box-shadow:0 2px 8px #0001}
+.surah{width:100%;text-align:left;background:white;color:#183c2d;border-bottom:1px solid #eee;border-radius:0;margin:0;padding:15px}
+.arabic{font-size:27px;line-height:2.1;text-align:right;color:#174b36}
+.translation{line-height:1.8;color:#444}
+input{padding:12px;width:100%;border:1px solid #ccc;border-radius:9px;margin:10px 0}
 footer{text-align:center;padding:25px;color:#557064}
+.small{font-size:13px;color:#777}
 </style>
 </head>
 <body>
+
 <header>
 <h1>☾ Islam BD</h1>
 <p>আপনার প্রতিদিনের ইসলামিক সঙ্গী</p>
 </header>
+
 <main>
+<div id="home">
 <section class="welcome">
 <h2>السلام عليكم</h2>
 <h3>আসসালামু আলাইকুম</h3>
 <p>بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
 <p>ইসলাম শিখুন, কোরআন পড়ুন</p>
 </section>
+
 <div class="grid">
-<div class="item"><span>📖</span><h3>আল-কোরআন</h3></div>
-<div class="item"><span>🎧</span><h3>অডিও তিলাওয়াত</h3></div>
-<div class="item"><span>🕌</span><h3>নামাজের সময়</h3></div>
-<div class="item"><span>🤲</span><h3>দোয়া ও আমল</h3></div>
+<button class="item" onclick="openPage('quran')"><span>📖</span><h3>আল-কোরআন</h3></button>
+<button class="item" onclick="openPage('audio')"><span>🎧</span><h3>অডিও তিলাওয়াত</h3></button>
+<button class="item" onclick="openPage('prayer')"><span>🕌</span><h3>নামাজের সময়</h3></button>
+<button class="item" onclick="openPage('dua')"><span>🤲</span><h3>দোয়া ও আমল</h3></button>
 </div>
+</div>
+
+<section id="quran" class="page">
+<button class="back" onclick="goHome()">← ফিরে যাও</button>
+<h2>📖 পবিত্র আল-কোরআন</h2>
+<p class="small">১১৪টি সূরা • আরবি ও বাংলা অনুবাদ</p>
+<input id="surahSearch" placeholder="সূরার নাম বা নম্বর লিখুন..." oninput="filterSurahs()">
+<div id="surahList">সূরার তালিকা লোড হচ্ছে...</div>
+</section>
+
+<section id="reader" class="page">
+<button class="back" onclick="openPage('quran')">← সূরার তালিকা</button>
+<h2 id="surahTitle"></h2>
+<div id="ayahList">লোড হচ্ছে...</div>
+</section>
+
+<section id="audio" class="page">
+<button class="back" onclick="goHome()">← ফিরে যাও</button>
+<h2>🎧 অডিও তিলাওয়াত</h2>
+<p>পছন্দের সূরা বেছে নিয়ে তিলাওয়াত শুনুন।</p>
+<input id="audioSearch" placeholder="সূরা খুঁজুন..." oninput="filterAudio()">
+<div id="audioList">সূরার তালিকা লোড হচ্ছে...</div>
+</section>
+
+<section id="prayer" class="page">
+<button class="back" onclick="goHome()">← ফিরে যাও</button>
+<h2>🕌 নামাজের সময়সূচি</h2>
+<p>শহরের নাম লিখুন:</p>
+<input id="city" value="Dhaka" placeholder="যেমন: Dhaka">
+<button onclick="loadPrayer()">সময় দেখুন</button>
+<div id="prayerResult" class="card">সময়সূচি দেখতে শহর নির্বাচন করুন।</div>
+<p class="small">সময়সূচি অনলাইন ক্যালেন্ডার থেকে নেওয়া হয়। স্থানীয় সময় ও গণনার পদ্ধতিভেদে পার্থক্য হতে পারে।</p>
+</section>
+
+<section id="dua" class="page">
+<button class="back" onclick="goHome()">← ফিরে যাও</button>
+<h2>🤲 দোয়া ও আমল</h2>
+<div class="card">
+<h3>১. ঘুম থেকে ওঠার দোয়া</h3>
+<p class="arabic">الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ</p>
+<p class="translation">অর্থ: সমস্ত প্রশংসা আল্লাহর, যিনি আমাদের মৃত্যুর (ঘুমের) পর জীবিত করেছেন এবং তাঁর কাছেই পুনরুত্থান।</p>
+</div>
+<div class="card">
+<h3>২. খাবার শুরু করার দোয়া</h3>
+<p class="arabic">بِسْمِ اللَّهِ</p>
+<p class="translation">অর্থ: আল্লাহর নামে শুরু করছি।</p>
+</div>
+<div class="card">
+<h3>৩. ক্ষমা প্রার্থনা</h3>
+<p class="arabic">أَسْتَغْفِرُ اللَّهَ</p>
+<p class="translation">অর্থ: আমি আল্লাহর কাছে ক্ষমা প্রার্থনা করছি।</p>
+</div>
+<div class="card">
+<h3>৪. জান্নাতের প্রার্থনা</h3>
+<p class="arabic">اللَّهُمَّ إِنِّي أَسْأَلُكَ الْجَنَّةَ</p>
+<p class="translation">অর্থ: হে আল্লাহ, আমি আপনার কাছে জান্নাত প্রার্থনা করছি।</p>
+</div>
+</section>
+
 </main>
-<footer>© 2026 Islam BD</footer>
+<footer>© 2026 Islam BD • বিজ্ঞাপনমুক্ত ইসলামিক অ্যাপ</footer>
+
+<script>
+let allSurahs=[];
+
+function openPage(id){
+document.getElementById('home').style.display='none';
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+if(id==='quran') loadSurahs();
+if(id==='audio') loadSurahs();
+}
+
+function goHome(){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById('home').style.display='block';
+}
+
+async function getData(url){
+const response=await fetch(url);
+if(!response.ok) throw new Error('ডেটা লোড করা যায়নি');
+const result=await response.json();
+if(result.code!==200) throw new Error('তথ্য পাওয়া যায়নি');
+return result.data;
+}
+
+async function loadSurahs(){
+if(allSurahs.length){
+showSurahs();
+return;
+}
+document.getElementById('surahList').innerText='সূরার তালিকা লোড হচ্ছে...';
+try{
+allSurahs=await getData('https://api.alquran.cloud/v1/surah');
+showSurahs();
+}catch(e){
+document.getElementById('surahList').innerText='ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।';
+}
+}
+
+function showSurahs(){
+const list=document.getElementById('surahList');
+list.innerHTML='';
+allSurahs.forEach(s=>{
+const b=document.createElement('button');
+b.className='surah';
+b.innerHTML='<b>'+s.number+'. '+s.englishName+'</b> — '+s.name+'<br><span class="small">'+s.name+' • '+s.numberOfAyahs+' আয়াত</span>';
+b.onclick=()=>loadSurah(s.number);
+list.appendChild(b);
+});
+}
+
+function filterSurahs(){
+const q=document.getElementById('surahSearch').value.toLowerCase();
+document.querySelectorAll('#surahList button').forEach((b,i)=>{
+const s=allSurahs[i];
+b.style.display=(s.englishName.toLowerCase().includes(q)||s.name.includes(q)||String(s.number).includes(q))?'block':'none';
+});
+}
+
+async function loadSurah(n){
+openPage('reader');
+const title=document.getElementById('surahTitle');
+const box=document.getElementById('ayahList');
+title.innerText='সূরা '+n;
+box.innerText='আয়াত লোড হচ্ছে...';
+try{
+const data=await getData('https://api.alquran.cloud/v1/surah/'+n+'/editions/quran-uthmani,bn.bengali,ar.alafasy');
+const arabic=data[0].ayahs;
+const bangla=data[1].ayahs;
+const audio=data[2].ayahs;
+title.innerText='সূরা '+data[0].name+' — '+data[0].englishName;
+box.innerHTML='';
+arabic.forEach((a,i)=>{
+const card=document.createElement('div');
+card.className='card';
+const ar=document.createElement('p');
+ar.className='arabic';
+ar.textContent=a.text+' ۞ '+a.numberInSurah;
+const bn=document.createElement('p');
+bn.className='translation';
+bn.textContent=bangla[i]?.text||'';
+const player=document.createElement('audio');
+player.controls=true;
+player.preload='none';
+player.style.width='100%';
+player.src=audio[i]?.audio||'';
+card.append(ar,bn,player);
+box.appendChild(card);
+});
+}catch(e){
+box.innerText='আয়াত লোড হয়নি। ইন্টারনেট পরীক্ষা করে আবার চেষ্টা করুন।';
+}
+}
+
+function filterAudio(){
+const q=document.getElementById('audioSearch').value.toLowerCase();
+document.querySelectorAll('#audioList button').forEach((b,i)=>{
+const s=allSurahs[i];
+b.style.display=(s.englishName.toLowerCase().includes(q)||s.name.includes(q)||String(s.number).includes(q))?'block':'none';
+});
+}
+
+async function loadPrayer(){
+const city=document.getElementById('city').value.trim();
+const result=document.getElementById('prayerResult');
+if(!city){result.innerText='শহরের নাম লিখুন।';return;}
+result.innerText='সময়সূচি লোড হচ্ছে...';
+try{
+const url='https://api.aladhan.com/v1/timingsByCity?city='+encodeURIComponent(city)+'&country=Bangladesh&method=1';
+const response=await fetch(url);
+const json=await response.json();
+if(json.code!==200) throw new Error();
+const t=json.data.timings;
+const names={Fajr:'ফজর',Sunrise:'সূর্যোদয়',Dhuhr:'যোহর',Asr:'আসর',Maghrib:'মাগরিব',Isha:'ইশা'};
+result.innerHTML='<h3>📍 '+city+'</h3>';
+Object.keys(names).forEach(k=>{
+const row=document.createElement('p');
+row.textContent=names[k]+' : '+t[k];
+result.appendChild(row);
+});
+}catch(e){
+result.innerText='সময়সূচি পাওয়া যায়নি। শহরের নাম ও ইন্টারনেট পরীক্ষা করুন।';
+}
+}
+
+document.getElementById('audioList').innerHTML='<p>সূরার তালিকা লোড হচ্ছে...</p>';
+</script>
 </body>
 </html>
