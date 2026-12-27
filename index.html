@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="bn">
 <head>
@@ -6,793 +5,108 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#075b3c">
 <title>Islam BD</title>
-
 <style>
-:root{
- --bg:#f3f7f2;--card:#fff;--text:#183b2b;
- --muted:#64776b;--primary:#08794e;
- --header:#075b3c;--border:#e1ebe3;
- --arabic-size:30px;--bangla-size:17px;
-}
-body.dark{
- --bg:#111a16;--card:#1d2a23;--text:#edf7ef;
- --muted:#b4c4b8;--primary:#45bd83;
- --header:#102b20;--border:#34483b;
-}
-body.green{
- --bg:#e5f2e8;--card:#f7fff8;--text:#16452d;
- --muted:#557361;--primary:#08794e;
- --header:#06472f;--border:#c9dfce;
-}
-*{box-sizing:border-box}
-body{
- margin:0;background:var(--bg);color:var(--text);
- font-family:Arial,sans-serif;transition:.2s;
-}
-header{
- background:var(--header);color:white;
- padding:22px 15px;text-align:center;
-}
-header h1{margin:0;font-size:28px}
-header p{margin:7px 0 0;color:#d9f4e4}
-nav{
- display:flex;flex-wrap:wrap;background:var(--header);
- position:sticky;top:0;z-index:5;
-}
-nav button{
- flex:1;min-width:62px;background:none;color:white;
- border:0;padding:13px 3px;font-size:13px;
-}
-main{padding:14px;max-width:850px;margin:auto}
-.page{display:none}
-.page.active{display:block}
-h2{color:var(--primary)}
-.card{
- background:var(--card);color:var(--text);
- border:1px solid var(--border);
- border-radius:15px;padding:16px;margin:12px 0;
- box-shadow:0 2px 9px #0000000b;
-}
-.welcome{
- background:linear-gradient(135deg,#075b3c,#138052);
- color:white;border-radius:17px;padding:23px;
-}
-.welcome h2{color:white}
-.action{
- background:var(--primary);color:white;border:0;
- padding:11px 14px;border-radius:9px;
- margin:5px 3px;font-size:14px;
-}
-.action.secondary{
- background:var(--bg);color:var(--text);
- border:1px solid var(--border);
-}
-.surah{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.surah button{
- background:transparent;border:0;text-align:left;
- flex:1;color:var(--text);font-size:16px;padding:12px;
-}
-.surah small{color:var(--muted)}
-.arabic{
- font-family:serif;font-size:var(--arabic-size);
- line-height:2.1;text-align:right;color:var(--text);
- direction:rtl;margin:15px 0;
-}
-.translation{
- font-size:var(--bangla-size);
- line-height:1.9;color:var(--text);
-}
-.pronunciation-text{
- font-size:var(--bangla-size);
- line-height:1.9;color:var(--primary);
- font-weight:600;
-}
-.ayah{border-bottom:1px solid var(--border);padding:14px 0}
-.ayah-number{color:var(--primary);font-weight:bold}
-input,select{
- padding:12px;width:100%;border:1px solid var(--border);
- border-radius:9px;margin:8px 0;
- background:var(--card);color:var(--text);
-}
-.setting-label{display:block;font-weight:bold;margin-top:15px}
-.setting-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
-.theme-btn{
- flex:1;min-width:90px;padding:13px 8px;
- border:1px solid var(--border);border-radius:11px;
- background:var(--bg);color:var(--text);
-}
-.theme-btn.selected{outline:2px solid var(--primary)}
-input[type=range]{padding:0;accent-color:var(--primary)}
-.setting-value{color:var(--primary);font-weight:bold}
-#status,#readerStatus{color:var(--muted);font-size:14px}
-.prayer-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.prayer-time{background:var(--bg);padding:15px;border-radius:10px;text-align:center}
-.prayer-time b{display:block;color:var(--primary);font-size:18px;margin-top:5px}
-.pronunciation{max-width:100%;display:block;margin:10px auto}
-.small-note{font-size:13px;color:var(--muted)}
-footer{text-align:center;padding:25px;color:var(--muted)}
-.reader-tools{background:var(--card);padding:12px;border-radius:12px;margin:12px 0}
-.voice-status{font-size:13px;color:var(--muted)}
+:root{--bg:#f3f7f2;--card:#fff;--text:#183b2b;--muted:#64776b;--primary:#08794e;--header:#075b3c;--border:#e1ebe3;--arabic-size:30px;--bangla-size:17px}
+body.dark{--bg:#111a16;--card:#1d2a23;--text:#edf7ef;--muted:#b4c4b8;--primary:#45bd83;--header:#102b20;--border:#34483b}
+body.green{--bg:#e5f2e8;--card:#f7fff8;--text:#16452d;--muted:#557361;--primary:#08794e;--header:#06472f;--border:#c9dfce}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif;transition:.2s}
+header{background:var(--header);color:white;padding:22px 15px;text-align:center}header h1{margin:0;font-size:28px}header p{margin:7px 0 0;color:#d9f4e4}
+nav{display:flex;flex-wrap:wrap;background:var(--header);position:sticky;top:0;z-index:5}nav button{flex:1;min-width:62px;background:none;color:white;border:0;padding:13px 3px;font-size:13px}
+main{padding:14px;max-width:850px;margin:auto}.page{display:none}.page.active{display:block}h2{color:var(--primary)}
+.card{background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:15px;padding:16px;margin:12px 0;box-shadow:0 2px 9px #0000000b}
+.welcome{background:linear-gradient(135deg,#075b3c,#138052);color:white;border-radius:17px;padding:23px}.welcome h2{color:white}
+.action{background:var(--primary);color:white;border:0;padding:11px 14px;border-radius:9px;margin:5px 3px;font-size:14px}.action.secondary{background:var(--bg);color:var(--text);border:1px solid var(--border)}
+.surah{display:flex;align-items:center;justify-content:space-between;gap:10px}.surah button{background:transparent;border:0;text-align:left;flex:1;color:var(--text);font-size:16px;padding:12px}.surah small{color:var(--muted)}
+.arabic{font-family:serif;font-size:var(--arabic-size);line-height:2.1;text-align:right;color:var(--text);direction:rtl;margin:15px 0}
+.translation,.pronunciation-text{font-size:var(--bangla-size);line-height:1.9;color:var(--text)}.pronunciation-text{color:var(--primary);font-weight:600}.pronunciation-image{display:block;max-width:100%;height:auto;max-height:180px;object-fit:contain;margin:8px 0 14px auto;background:#fff;border-radius:8px;padding:5px}.pronunciation-fallback{font-size:14px;color:var(--muted)}
+.ayah{border-bottom:1px solid var(--border);padding:14px 0}.ayah-number{color:var(--primary);font-weight:bold}
+input,select{padding:12px;width:100%;border:1px solid var(--border);border-radius:9px;margin:8px 0;background:var(--card);color:var(--text)}
+.setting-label{display:block;font-weight:bold;margin-top:15px}.setting-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.theme-btn{flex:1;min-width:90px;padding:13px 8px;border:1px solid var(--border);border-radius:11px;background:var(--bg);color:var(--text)}.theme-btn.selected{outline:2px solid var(--primary)}
+input[type=range]{padding:0;accent-color:var(--primary)}.setting-value{color:var(--primary);font-weight:bold}
+#status,#readerStatus{color:var(--muted);font-size:14px}.prayer-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.prayer-time{background:var(--bg);padding:15px;border-radius:10px;text-align:center}.prayer-time b{display:block;color:var(--primary);font-size:18px;margin-top:5px}
+.small-note,.voice-status{font-size:13px;color:var(--muted)}footer{text-align:center;padding:25px;color:var(--muted)}
 </style>
 </head>
-
 <body>
-
-<header>
-<h1>☪ Islam BD</h1>
-<p>পবিত্র কোরআন • নামাজ • দোয়া • ইসলামিক জীবন</p>
-</header>
-
+<header><h1>☪ Islam BD</h1><p>পবিত্র কোরআন • নামাজ • দোয়া • ইসলামিক জীবন</p></header>
 <nav>
-<button onclick="openPage('home')">🏠 হোম</button>
-<button onclick="openPage('quran')">📖 কোরআন</button>
-<button onclick="openPage('prayer')">🕌 নামাজ</button>
-<button onclick="openPage('dua')">🤲 দোয়া</button>
-<button onclick="openPage('settings')">⚙️ সেটিংস</button>
+<button onclick="openPage('home')">🏠 হোম</button><button onclick="openPage('quran')">📖 কোরআন</button><button onclick="openPage('prayer')">🕌 নামাজ</button><button onclick="openPage('dua')">🤲 দোয়া</button><button onclick="openPage('settings')">⚙️ সেটিংস</button>
 </nav>
-
 <main>
-
 <section id="home" class="page active">
-<div class="welcome">
-<h2>আসসালামু আলাইকুম</h2>
-<p>Islam BD-তে আপনাকে স্বাগতম। কোরআন পড়ুন, শুনুন এবং বাংলায় অর্থ বুঝুন।</p>
-<button class="action secondary" onclick="openPage('quran')">কোরআন পড়ুন →</button>
-</div>
-
-<div class="card">
-<h3>📖 পবিত্র আল-কোরআন</h3>
-<p>১১৪টি সূরা, আরবি তিলাওয়াত ও বাংলা অনুবাদ।</p>
-<button class="action" onclick="openPage('quran')">সূরা দেখুন</button>
-</div>
-
-<div class="card">
-<h3>🕌 নামাজের সময়</h3>
-<p>আপনার এলাকার নামাজের সময়সূচি দেখুন।</p>
-<button class="action" onclick="openPage('prayer')">সময় দেখুন</button>
-</div>
-
-<div class="card">
-<h3>🤲 দোয়া ও আমল</h3>
-<p>প্রয়োজনীয় দৈনন্দিন দোয়া পড়ুন।</p>
-<button class="action" onclick="openPage('dua')">দোয়া পড়ুন</button>
-</div>
-
-<div class="card">
-<h3>⚙️ অ্যাপ সেটিংস</h3>
-<p>থিম, কোরআন পড়ার ধরন ও অডিও পরিবর্তন করুন।</p>
-<button class="action" onclick="openPage('settings')">সেটিংস খুলুন</button>
-</div>
+<div class="welcome"><h2>আসসালামু আলাইকুম</h2><p>Islam BD-তে আপনাকে স্বাগতম। কোরআন পড়ুন, শুনুন এবং বাংলায় অর্থ বুঝুন।</p><button class="action secondary" onclick="openPage('quran')">কোরআন পড়ুন →</button></div>
+<div class="card"><h3>📖 পবিত্র আল-কোরআন</h3><p>১১৪টি সূরা, আরবি তিলাওয়াত, বাংলা হরফের উচ্চারণ ও বাংলা অনুবাদ।</p><button class="action" onclick="openPage('quran')">সূরা দেখুন</button></div>
+<div class="card"><h3>🕌 নামাজের সময়</h3><p>আপনার এলাকার নামাজের সময়সূচি দেখুন।</p><button class="action" onclick="openPage('prayer')">সময় দেখুন</button></div>
+<div class="card"><h3>🤲 দোয়া ও আমল</h3><p>প্রয়োজনীয় দৈনন্দিন দোয়া পড়ুন।</p><button class="action" onclick="openPage('dua')">দোয়া পড়ুন</button></div>
+<div class="card"><h3>⚙️ অ্যাপ সেটিংস</h3><p>থিম, কোরআন পড়ার ধরন ও অডিও পরিবর্তন করুন।</p><button class="action" onclick="openPage('settings')">সেটিংস খুলুন</button></div>
 </section>
-
-<section id="quran" class="page">
-<h2>📖 পবিত্র আল-কোরআন</h2>
-<input id="search" placeholder="সূরার নাম বা নম্বর লিখুন..." oninput="filterSurah()">
-<p id="status">সূরার তালিকা লোড হচ্ছে...</p>
-<div id="surahList"></div>
-</section>
-
+<section id="quran" class="page"><h2>📖 পবিত্র আল-কোরআন</h2><input id="search" placeholder="সূরার নাম বা নম্বর লিখুন..." oninput="filterSurah()"><p id="status">সূরার তালিকা লোড হচ্ছে...</p><div id="surahList"></div></section>
 <section id="reader" class="page">
-<button class="action secondary" onclick="openPage('quran')">← সূরার তালিকায় ফিরুন</button>
-<h2 id="surahTitle">সূরা</h2>
-
-<div class="card">
-<label class="setting-label">📖 পড়ার ধরন নির্বাচন করুন</label>
-<select id="readerMode" onchange="changeReaderMode(this.value)">
-<option value="all">আরবি + বাংলা উচ্চারণ + বাংলা অর্থ</option>
-<option value="arabic">শুধু আরবি</option>
-<option value="pronunciation">শুধু বাংলা উচ্চারণ</option>
-<option value="meaning">শুধু বাংলা অর্থ</option>
-</select>
-
-<button class="action" onclick="playAllArabic()">▶ পুরো সূরা আরবিতে শুনুন</button>
-<button class="action secondary" onclick="speakAllBangla()">🔊 পুরো বাংলা অর্থ শুনুন</button>
-<button class="action secondary" onclick="stopAllAudio()">⏹ বন্ধ করুন</button>
-</div>
-
-<p id="readerStatus"></p>
-<div id="ayahList"></div>
+<button class="action secondary" onclick="openPage('quran')">← সূরার তালিকায় ফিরুন</button><h2 id="surahTitle">সূরা</h2>
+<div class="card"><label class="setting-label">📖 পড়ার ধরন নির্বাচন করুন</label>
+<select id="readerMode" onchange="changeReaderMode(this.value)"><option value="all">আরবি + বাংলা উচ্চারণ + বাংলা অর্থ</option><option value="arabic">শুধু আরবি</option><option value="pronunciation">শুধু বাংলা উচ্চারণ</option><option value="meaning">শুধু বাংলা অর্থ</option></select>
+<button class="action" onclick="playAllArabic()">▶ পুরো সূরা আরবিতে শুনুন</button><button class="action secondary" onclick="speakAllBangla()">🔊 পুরো বাংলা অর্থ শুনুন</button><button class="action secondary" onclick="stopAllAudio()">⏹ বন্ধ করুন</button></div>
+<p id="readerStatus"></p><div id="ayahList"></div>
 </section>
-
-<section id="prayer" class="page">
-<h2>🕌 নামাজের সময়সূচি</h2>
-<div class="card">
-<p>আপনার শহরের নাম ও দেশ:</p>
-<input id="city" placeholder="শহরের নাম">
-<input id="country" placeholder="দেশের নাম">
-<button class="action" onclick="loadPrayer()">সময় দেখুন</button>
-<p id="prayerStatus"></p>
-<div id="prayerTimes" class="prayer-grid"></div>
-</div>
+<section id="prayer" class="page"><h2>🕌 নামাজের সময়সূচি</h2><div class="card"><p>আপনার শহরের নাম ও দেশ:</p><input id="city" placeholder="শহরের নাম"><input id="country" placeholder="দেশের নাম"><button class="action" onclick="loadPrayer()">সময় দেখুন</button><p id="prayerStatus"></p><div id="prayerTimes" class="prayer-grid"></div></div></section>
+<section id="dua" class="page"><h2>🤲 দৈনন্দিন দোয়া</h2>
+<div class="card"><h3>ঘুমানোর দোয়া</h3><div class="arabic">بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا</div><p class="translation">বাংলা উচ্চারণ: বিসমিকা আল্লাহুম্মা আমুতু ওয়া আহইয়া।</p><p class="translation">অর্থ: হে আল্লাহ! আপনার নামেই আমি মৃত্যুবরণ করি এবং জীবিত হই।</p><button class="action secondary" onclick="speakBangla('হে আল্লাহ! আপনার নামেই আমি মৃত্যুবরণ করি এবং জীবিত হই।')">🔊 অর্থ শুনুন</button></div>
+<div class="card"><h3>খাবার শুরু করার দোয়া</h3><div class="arabic">بِسْمِ اللَّهِ</div><p class="translation">বাংলা উচ্চারণ: বিসমিল্লাহ।</p><p class="translation">অর্থ: আল্লাহর নামে শুরু করছি।</p><button class="action secondary" onclick="speakBangla('আল্লাহর নামে শুরু করছি।')">🔊 অর্থ শুনুন</button></div>
+<div class="card"><h3>ঘর থেকে বের হওয়ার দোয়া</h3><div class="arabic">بِسْمِ اللَّهِ تَوَكَّلْتُ عَلَى اللَّهِ</div><p class="translation">বাংলা উচ্চারণ: বিসমিল্লাহি তাওয়াক্কালতু আলাল্লাহ।</p><p class="translation">অর্থ: আল্লাহর নামে বের হচ্ছি, আল্লাহর ওপর ভরসা করলাম।</p><button class="action secondary" onclick="speakBangla('আল্লাহর নামে বের হচ্ছি, আল্লাহর ওপর ভরসা করলাম।')">🔊 অর্থ শুনুন</button></div>
 </section>
-
-<section id="dua" class="page">
-<h2>🤲 দৈনন্দিন দোয়া</h2>
-
-<div class="card">
-<h3>ঘুমানোর দোয়া</h3>
-<div class="arabic">بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا</div>
-<p class="translation">বাংলা উচ্চারণ: বিসমিকা আল্লাহুম্মা আমুতু ওয়া আহইয়া।</p>
-<p class="translation">অর্থ: হে আল্লাহ! আপনার নামেই আমি মৃত্যুবরণ করি এবং জীবিত হই।</p>
-<button class="action secondary" onclick="speakBangla('হে আল্লাহ! আপনার নামেই আমি মৃত্যুবরণ করি এবং জীবিত হই।')">🔊 অর্থ শুনুন</button>
-</div>
-
-<div class="card">
-<h3>খাবার শুরু করার দোয়া</h3>
-<div class="arabic">بِسْمِ اللَّهِ</div>
-<p class="translation">বাংলা উচ্চারণ: বিসমিল্লাহ।</p>
-<p class="translation">অর্থ: আল্লাহর নামে শুরু করছি।</p>
-<button class="action secondary" onclick="speakBangla('আল্লাহর নামে শুরু করছি।')">🔊 অর্থ শুনুন</button>
-</div>
-
-<div class="card">
-<h3>ঘর থেকে বের হওয়ার দোয়া</h3>
-<div class="arabic">بِسْمِ اللَّهِ تَوَكَّلْتُ عَلَى اللَّهِ</div>
-<p class="translation">বাংলা উচ্চারণ: বিসমিল্লাহি তাওয়াক্কালতু আলাল্লাহ।</p>
-<p class="translation">অর্থ: আল্লাহর নামে বের হচ্ছি, আল্লাহর ওপর ভরসা করলাম।</p>
-<button class="action secondary" onclick="speakBangla('আল্লাহর নামে বের হচ্ছি, আল্লাহর ওপর ভরসা করলাম।')">🔊 অর্থ শুনুন</button>
-</div>
+<section id="settings" class="page"><h2>⚙️ অ্যাপ সেটিংস</h2>
+<div class="card"><h3>🎨 অ্যাপের থিম</h3><div class="setting-row"><button class="theme-btn" id="lightBtn" onclick="setTheme('light')">☀️ লাইট</button><button class="theme-btn" id="darkBtn" onclick="setTheme('dark')">🌙 ডার্ক</button><button class="theme-btn" id="greenBtn" onclick="setTheme('green')">🌿 গ্রিন</button></div></div>
+<div class="card"><h3>📖 কোরআন পড়ার সেটিংস</h3><label class="setting-label">ডিফল্ট পড়ার ধরন</label><select id="settingMode" onchange="changeReaderMode(this.value)"><option value="all">সব একসঙ্গে</option><option value="arabic">শুধু আরবি</option><option value="pronunciation">শুধু বাংলা উচ্চারণ</option><option value="meaning">শুধু বাংলা অর্থ</option></select>
+<label class="setting-label">আরবি লেখার সাইজ: <span class="setting-value" id="arabicValue">30</span></label><input type="range" id="arabicSize" min="24" max="46" value="30" oninput="changeReadingSettings()">
+<label class="setting-label">বাংলা লেখার সাইজ: <span class="setting-value" id="banglaValue">17</span></label><input type="range" id="banglaSize" min="14" max="26" value="17" oninput="changeReadingSettings()"><button class="action secondary" onclick="resetReadingSettings()">আগের সাইজ ফিরিয়ে আনুন</button></div>
+<div class="card"><h3>🔊 বাংলা অডিও সেটিংস</h3><label class="setting-label">বাংলা কণ্ঠ নির্বাচন করুন</label><select id="voiceSelect" onchange="changeSelectedVoice()"><option value="">ডিফল্ট বাংলা কণ্ঠ</option></select><p class="voice-status" id="voiceStatus">ফোনের বাংলা কণ্ঠ খোঁজা হচ্ছে...</p>
+<label class="setting-label">বাংলা বলার গতি: <span class="setting-value" id="speedValue">0.85</span></label><input type="range" id="speechSpeed" min="0.6" max="1.2" step="0.05" value="0.85" oninput="changeSpeechSpeed()">
+<label class="setting-label">কণ্ঠের পিচ: <span class="setting-value" id="pitchValue">1.0</span></label><input type="range" id="speechPitch" min="0.7" max="1.4" step="0.1" value="1" oninput="changeSpeechPitch()"><p class="small-note">কণ্ঠের তালিকা আপনার ফোনের Text-to-Speech ইঞ্জিনের ওপর নির্ভর করে।</p><button class="action secondary" onclick="testBanglaVoice()">▶ বাংলা কণ্ঠ পরীক্ষা</button></div>
+<div class="card"><h3>🕌 নামাজের শহরের সেটিংস</h3><label class="setting-label">শহর</label><input id="settingCity" placeholder="যেমন: Dhaka"><label class="setting-label">দেশ</label><input id="settingCountry" placeholder="যেমন: Bangladesh"></div>
+<div class="card"><h3>💾 সেটিংস সংরক্ষণ</h3><button class="action" onclick="saveSettings()">✓ সব সেটিংস সংরক্ষণ করুন</button><button class="action secondary" onclick="resetAllSettings()">↺ সব সেটিংস রিসেট</button><p id="settingsStatus" class="small-note"></p></div>
+<div class="card"><h3>☪ Islam BD সম্পর্কে</h3><p>পবিত্র কোরআন পড়ুন, শুনুন এবং ইসলাম সম্পর্কে জানুন।</p><p class="small-note">© Islam BD</p></div>
 </section>
-
-<section id="settings" class="page">
-<h2>⚙️ অ্যাপ সেটিংস</h2>
-
-<div class="card">
-<h3>🎨 অ্যাপের থিম</h3>
-<div class="setting-row">
-<button class="theme-btn" id="lightBtn" onclick="setTheme('light')">☀️ লাইট</button>
-<button class="theme-btn" id="darkBtn" onclick="setTheme('dark')">🌙 ডার্ক</button>
-<button class="theme-btn" id="greenBtn" onclick="setTheme('green')">🌿 গ্রিন</button>
-</div>
-</div>
-
-<div class="card">
-<h3>📖 কোরআন পড়ার সেটিংস</h3>
-
-<label class="setting-label">ডিফল্ট পড়ার ধরন</label>
-<select id="settingMode" onchange="changeReaderMode(this.value)">
-<option value="all">সব একসঙ্গে</option>
-<option value="arabic">শুধু আরবি</option>
-<option value="pronunciation">শুধু বাংলা উচ্চারণ</option>
-<option value="meaning">শুধু বাংলা অর্থ</option>
-</select>
-
-<label class="setting-label">আরবি লেখার সাইজ: <span class="setting-value" id="arabicValue">30</span></label>
-<input type="range" id="arabicSize" min="24" max="46" value="30" oninput="changeReadingSettings()">
-
-<label class="setting-label">বাংলা লেখার সাইজ: <span class="setting-value" id="banglaValue">17</span></label>
-<input type="range" id="banglaSize" min="14" max="26" value="17" oninput="changeReadingSettings()">
-<button class="action secondary" onclick="resetReadingSettings()">আগের সাইজ ফিরিয়ে আনুন</button>
-</div>
-
-<div class="card">
-<h3>🔊 বাংলা অডিও সেটিংস</h3>
-
-<label class="setting-label">বাংলা কণ্ঠ নির্বাচন করুন</label>
-<select id="voiceSelect" onchange="changeSelectedVoice()">
-<option value="">ডিফল্ট বাংলা কণ্ঠ</option>
-</select>
-<p class="voice-status" id="voiceStatus">ফোনের বাংলা কণ্ঠ খোঁজা হচ্ছে...</p>
-
-<label class="setting-label">বাংলা বলার গতি: <span class="setting-value" id="speedValue">0.85</span></label>
-<input type="range" id="speechSpeed" min="0.6" max="1.2" step="0.05" value="0.85" oninput="changeSpeechSpeed()">
-
-<label class="setting-label">কণ্ঠের পিচ: <span class="setting-value" id="pitchValue">1.0</span></label>
-<input type="range" id="speechPitch" min="0.7" max="1.4" step="0.1" value="1" oninput="changeSpeechPitch()">
-
-<p class="small-note">কণ্ঠের তালিকা আপনার ফোনের Text-to-Speech ইঞ্জিনের ওপর নির্ভর করে। বাংলা কণ্ঠ না থাকলে Android সেটিংস থেকে বাংলা ভয়েস ইনস্টল করতে হবে।</p>
-
-<button class="action secondary" onclick="testBanglaVoice()">▶ বাংলা কণ্ঠ পরীক্ষা</button>
-</div>
-
-<div class="card">
-<h3>🕌 নামাজের শহরের সেটিংস</h3>
-<label class="setting-label">শহর</label>
-<input id="settingCity" placeholder="যেমন: Dhaka">
-<label class="setting-label">দেশ</label>
-<input id="settingCountry" placeholder="যেমন: Bangladesh">
-</div>
-
-<div class="card">
-<h3>💾 সেটিংস সংরক্ষণ</h3>
-<button class="action" onclick="saveSettings()">✓ সব সেটিংস সংরক্ষণ করুন</button>
-<button class="action secondary" onclick="resetAllSettings()">↺ সব সেটিংস রিসেট</button>
-<p id="settingsStatus" class="small-note"></p>
-</div>
-
-<div class="card">
-<h3>☪ Islam BD সম্পর্কে</h3>
-<p>পবিত্র কোরআন পড়ুন, শুনুন এবং ইসলাম সম্পর্কে জানুন।</p>
-<p class="small-note">© Islam BD</p>
-</div>
-</section>
-
-</main>
-<footer>© Islam BD | ইসলাম শিখুন, কোরআন পড়ুন</footer>
-
+</main><footer>© Islam BD | ইসলাম শিখুন, কোরআন পড়ুন</footer>
 <script>
 const API="https://api.alquran.cloud/v1";
-
-const bengaliNames=[
-"আল-ফাতিহা","আল-বাকারা","আলে ইমরান","আন-নিসা","আল-মায়িদা",
-"আল-আনআম","আল-আরাফ","আল-আনফাল","আত-তাওবা","ইউনুস",
-"হুদ","ইউসুফ","আর-রাদ","ইবরাহিম","আল-হিজর",
-"আন-নাহল","আল-ইসরা","আল-কাহফ","মারইয়াম","ত্বা-হা",
-"আল-আম্বিয়া","আল-হাজ্জ","আল-মুমিনুন","আন-নূর","আল-ফুরকান",
-"আশ-শুআরা","আন-নামল","আল-কাসাস","আল-আনকাবুত","আর-রূম",
-"লুকমান","আস-সাজদাহ","আল-আহযাব","সাবা","ফাতির",
-"ইয়াসিন","আস-সাফফাত","সোয়াদ","আয-যুমার","গাফির",
-"ফুসসিলাত","আশ-শূরা","আয-যুখরুফ","আদ-দুখান","আল-জাসিয়া",
-"আল-আহকাফ","মুহাম্মদ","আল-ফাতহ","আল-হুজুরাত","কাফ",
-"আয-যারিয়াত","আত-তূর","আন-নাজম","আল-কামার","আর-রহমান",
-"আল-ওয়াকিয়া","আল-হাদিদ","আল-মুজাদিলা","আল-হাশর","আল-মুমতাহিনা",
-"আস-সাফ","আল-জুমুআ","আল-মুনাফিকুন","আত-তাগাবুন","আত-তালাক",
-"আত-তাহরিম","আল-মুলক","আল-কলম","আল-হাক্কাহ","আল-মাআরিজ",
-"নূহ","আল-জিন","আল-মুযযাম্মিল","আল-মুদ্দাসসির","আল-কিয়ামাহ",
-"আল-ইনসান","আল-মুরসালাত","আন-নাবা","আন-নাযিআত","আবাসা",
-"আত-তাকভির","আল-ইনফিতার","আল-মুতাফফিফিন","আল-ইনশিকাক","আল-বুরুজ",
-"আত-তারিক","আল-আলা","আল-গাশিয়াহ","আল-ফজর","আল-বালাদ",
-"আশ-শামস","আল-লাইল","আদ-দুহা","আল-ইনশিরাহ","আত-তিন",
-"আল-আলাক","আল-কদর","আল-বাইয়্যিনাহ","আয-যিলযাল","আল-আদিয়াত",
-"আল-কারিআহ","আত-তাকাসুর","আল-আসর","আল-হুমাযাহ","আল-ফিল",
-"কুরাইশ","আল-মাউন","আল-কাওসার","আল-কাফিরুন","আন-নাসর",
-"আল-মাসাদ","আল-ইখলাস","আল-ফালাক","আন-নাস"
-];
-
-let surahs=[];
-let currentAyahs=[];
-let currentPage="home";
-let arabicAudio=new Audio();
-let audioSequence=0;
-let speechSpeed=0.85;
-let speechPitch=1;
-let selectedVoiceURI="";
-let readingMode="all";
-
-/* NAVIGATION */
+const bengaliNames=["আল-ফাতিহা","আল-বাকারা","আলে ইমরান","আন-নিসা","আল-মায়িদা","আল-আনআম","আল-আরাফ","আল-আনফাল","আত-তাওবা","ইউনুস","হুদ","ইউসুফ","আর-রাদ","ইবরাহিম","আল-হিজর","আন-নাহল","আল-ইসরা","আল-কাহফ","মারইয়াম","ত্বা-হা","আল-আম্বিয়া","আল-হাজ্জ","আল-মুমিনুন","আন-নূর","আল-ফুরকান","আশ-শুআরা","আন-নামল","আল-কাসাস","আল-আনকাবুত","আর-রূম","লুকমান","আস-সাজদাহ","আল-আহযাব","সাবা","ফাতির","ইয়াসিন","আস-সাফফাত","সোয়াদ","আয-যুমার","গাফির","ফুসসিলাত","আশ-শূরা","আয-যুখরুফ","আদ-দুখান","আল-জাসিয়া","আল-আহকাফ","মুহাম্মদ","আল-ফাতহ","আল-হুজুরাত","কাফ","আয-যারিয়াত","আত-তূর","আন-নাজম","আল-কামার","আর-রহমান","আল-ওয়াকিয়া","আল-হাদিদ","আল-মুজাদিলা","আল-হাশর","আল-মুমতাহিনা","আস-সাফ","আল-জুমুআ","আল-মুনাফিকুন","আত-তাগাবুন","আত-তালাক","আত-তাহরিম","আল-মুলক","আল-কলম","আল-হাক্কাহ","আল-মাআরিজ","নূহ","আল-জিন","আল-মুযযাম্মিল","আল-মুদ্দাসসির","আল-কিয়ামাহ","আল-ইনসান","আল-মুরসালাত","আন-নাবা","আন-নাযিআত","আবাসা","আত-তাকভির","আল-ইনফিতার","আল-মুতাফফিফিন","আল-ইনশিকাক","আল-বুরুজ","আত-তারিক","আল-আলা","আল-গাশিয়াহ","আল-ফজর","আল-বালাদ","আশ-শামস","আল-লাইল","আদ-দুহা","আল-ইনশিরাহ","আত-তিন","আল-আলাক","আল-কদর","আল-বাইয়্যিনাহ","আয-যিলযাল","আল-আদিয়াত","আল-কারিআহ","আত-তাকাসুর","আল-আসর","আল-হুমাযাহ","আল-ফিল","কুরাইশ","আল-মাউন","আল-কাওসার","আল-কাফিরুন","আন-নাসর","আল-মাসাদ","আল-ইখলাস","আল-ফালাক","আন-নাস"];
+let surahs=[],currentAyahs=[],currentPage="home",arabicAudio=new Audio(),audioSequence=0,speechSpeed=.85,speechPitch=1,selectedVoiceURI="",readingMode="all";
 history.replaceState({page:"home"},"","#home");
-
-function showPage(id){
- const page=document.getElementById(id);
- if(!page)return;
- document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
- page.classList.add("active");
- currentPage=id;
- window.scrollTo(0,0);
-}
-
-function openPage(id){
- if(id===currentPage)return;
- history.pushState({page:id},"","#"+id);
- showPage(id);
- if(id==="settings")refreshVoices();
-}
-
-window.addEventListener("popstate",function(event){
- showPage(event.state?.page||"home");
- stopAllAudio();
-});
-
-/* THEME */
-function setTheme(theme){
- document.body.classList.remove("dark","green");
- if(theme==="dark")document.body.classList.add("dark");
- if(theme==="green")document.body.classList.add("green");
-
- document.querySelectorAll(".theme-btn").forEach(b=>b.classList.remove("selected"));
- const btn=document.getElementById(theme+"Btn");
- if(btn)btn.classList.add("selected");
-}
-
-/* READING MODE */
-function changeReaderMode(mode){
- readingMode=mode;
- const reader=document.getElementById("readerMode");
- const setting=document.getElementById("settingMode");
- if(reader)reader.value=mode;
- if(setting)setting.value=mode;
- renderAyahs();
-}
-
-/* READING SETTINGS */
-function changeReadingSettings(){
- const a=document.getElementById("arabicSize").value;
- const b=document.getElementById("banglaSize").value;
- document.documentElement.style.setProperty("--arabic-size",a+"px");
- document.documentElement.style.setProperty("--bangla-size",b+"px");
- document.getElementById("arabicValue").textContent=a+"px";
- document.getElementById("banglaValue").textContent=b+"px";
-}
-
-function resetReadingSettings(){
- document.getElementById("arabicSize").value=30;
- document.getElementById("banglaSize").value=17;
- changeReadingSettings();
-}
-
-/* SPEECH SETTINGS */
-function changeSpeechSpeed(){
- speechSpeed=Number(document.getElementById("speechSpeed").value);
- document.getElementById("speedValue").textContent=speechSpeed.toFixed(2);
-}
-
-function changeSpeechPitch(){
- speechPitch=Number(document.getElementById("speechPitch").value);
- document.getElementById("pitchValue").textContent=speechPitch.toFixed(1);
-}
-
-/* VOICE LIST */
-function refreshVoices(){
- if(!("speechSynthesis" in window))return;
-
- const select=document.getElementById("voiceSelect");
- const voices=speechSynthesis.getVoices();
- const oldValue=selectedVoiceURI;
-
- select.innerHTML='<option value="">ডিফল্ট বাংলা কণ্ঠ</option>';
-
- const banglaVoices=voices.filter(v=>
-  v.lang && v.lang.toLowerCase().startsWith("bn")
- );
-
- banglaVoices.forEach(v=>{
-  const option=document.createElement("option");
-  option.value=v.voiceURI;
-  option.textContent=v.name+" ("+v.lang+")";
-  select.appendChild(option);
- });
-
- select.value=oldValue;
-
- const status=document.getElementById("voiceStatus");
- if(banglaVoices.length){
-  status.textContent="✓ "+banglaVoices.length+"টি বাংলা কণ্ঠ পাওয়া গেছে।";
- }else{
-  status.textContent="বাংলা কণ্ঠ পাওয়া যায়নি। ফোনের TTS সেটিংসে বাংলা ভয়েস ইনস্টল করুন।";
- }
-}
-
-function changeSelectedVoice(){
- selectedVoiceURI=document.getElementById("voiceSelect").value;
-}
-
-if("speechSynthesis" in window){
- speechSynthesis.onvoiceschanged=refreshVoices;
-}
-
-/* SAVE SETTINGS */
-function saveSettings(){
- try{
-  const settings={
-   theme:document.body.classList.contains("dark")?"dark":
-         document.body.classList.contains("green")?"green":"light",
-   arabicSize:document.getElementById("arabicSize").value,
-   banglaSize:document.getElementById("banglaSize").value,
-   speechSpeed:speechSpeed,
-   speechPitch:speechPitch,
-   voice:selectedVoiceURI,
-   readingMode:readingMode,
-   city:document.getElementById("settingCity").value,
-   country:document.getElementById("settingCountry").value
-  };
-
-  localStorage.setItem("islamSettings",JSON.stringify(settings));
-  document.getElementById("city").value=settings.city;
-  document.getElementById("country").value=settings.country;
-  document.getElementById("settingsStatus").textContent="✓ আপনার সেটিংস সংরক্ষণ হয়েছে।";
- }catch(e){
-  document.getElementById("settingsStatus").textContent="সেটিংস সংরক্ষণ করা যায়নি।";
- }
-}
-
-function loadSettings(){
- let s={};
- try{s=JSON.parse(localStorage.getItem("islamSettings")||"{}");}catch(e){}
-
- setTheme(s.theme||"light");
-
- document.getElementById("arabicSize").value=s.arabicSize||30;
- document.getElementById("banglaSize").value=s.banglaSize||17;
- document.getElementById("speechSpeed").value=s.speechSpeed||0.85;
- document.getElementById("speechPitch").value=s.speechPitch||1;
- document.getElementById("settingCity").value=s.city||"Dhaka";
- document.getElementById("settingCountry").value=s.country||"Bangladesh";
-
- speechSpeed=Number(s.speechSpeed||0.85);
- speechPitch=Number(s.speechPitch||1);
- selectedVoiceURI=s.voice||"";
- readingMode=s.readingMode||"all";
-
- document.getElementById("readerMode").value=readingMode;
- document.getElementById("settingMode").value=readingMode;
-
- changeReadingSettings();
- changeSpeechSpeed();
- changeSpeechPitch();
-
- document.getElementById("city").value=s.city||"Dhaka";
- document.getElementById("country").value=s.country||"Bangladesh";
-
- setTimeout(refreshVoices,300);
-}
-
-function resetAllSettings(){
- if(!confirm("সব সেটিংস আগের অবস্থায় ফিরিয়ে নিতে চান?"))return;
- localStorage.removeItem("islamSettings");
- loadSettings();
- document.getElementById("settingsStatus").textContent="ডিফল্ট সেটিংস ফিরিয়ে আনা হয়েছে।";
-}
-
-/* SPEECH */
-function getSelectedVoice(){
- if(!("speechSynthesis" in window))return null;
- const voices=speechSynthesis.getVoices();
- return voices.find(v=>v.voiceURI===selectedVoiceURI)||null;
-}
-
-function speakBangla(text){
- stopAllAudio();
- if(!("speechSynthesis" in window)){
-  alert("আপনার ফোনে Text-to-Speech সুবিধা নেই।");
-  return;
- }
- const u=new SpeechSynthesisUtterance(text);
- u.lang="bn-BD";
- u.rate=speechSpeed;
- u.pitch=speechPitch;
- const voice=getSelectedVoice();
- if(voice)u.voice=voice;
- speechSynthesis.speak(u);
-}
-
-function testBanglaVoice(){
- speakBangla("আসসালামু আলাইকুম। ইসলাম বিডি অ্যাপে আপনাকে স্বাগতম। বাংলা অডিও পরীক্ষা করা হচ্ছে।");
-}
-
-/* API */
-async function getData(url){
- const response=await fetch(url);
- if(!response.ok)throw new Error("Network error");
- const json=await response.json();
- if(json.code!==200)throw new Error("Data error");
- return json.data;
-}
-
-/* SURAH LIST */
-async function loadSurahs(){
- try{
-  surahs=await getData(API+"/surah");
-  showSurahs(surahs);
-  document.getElementById("status").innerText="মোট ১১৪টি সূরা";
- }catch(e){
-  document.getElementById("status").innerText="সূরার তালিকা লোড হয়নি। ইন্টারনেট পরীক্ষা করুন।";
- }
-}
-
-function showSurahs(items){
- const list=document.getElementById("surahList");
- list.innerHTML="";
- items.forEach(s=>{
-  const div=document.createElement("div");
-  div.className="card surah";
-  const button=document.createElement("button");
-  button.innerHTML="<b>"+s.number+". "+(bengaliNames[s.number-1]||s.name)+
-   "</b><br><small>"+s.englishName+" • "+s.numberOfAyahs+" আয়াত</small>";
-  button.onclick=()=>loadSurah(s.number);
-  const arabic=document.createElement("span");
-  arabic.textContent=s.name;
-  arabic.style.fontSize="21px";
-  div.append(button,arabic);
-  list.appendChild(div);
- });
-}
-
-function filterSurah(){
- const q=document.getElementById("search").value.trim().toLowerCase();
- showSurahs(surahs.filter(s=>
-  (bengaliNames[s.number-1]||"").toLowerCase().includes(q)||
-  s.englishName.toLowerCase().includes(q)||
-  String(s.number)===q
- ));
-}
-
-/* LOAD SURAH */
-async function loadSurah(n){
- openPage("reader");
- stopAllAudio();
-
- document.getElementById("surahTitle").innerText="সূরা "+(bengaliNames[n-1]||n);
- document.getElementById("readerStatus").innerText="আয়াত লোড হচ্ছে...";
- document.getElementById("ayahList").innerHTML="";
-
- try{
-  const data=await getData(API+"/surah/"+n+"/editions/quran-uthmani,bn.bengali,ar.alafasy");
-  const arabic=data[0].ayahs;
-  const bangla=data[1].ayahs;
-  const audio=data[2].ayahs;
-
-  currentAyahs=arabic.map((a,i)=>({
-   arabic:a.text,
-   bangla:bangla[i]?.text||"",
-   audio:audio[i]?.audio||"",
-   number:a.numberInSurah,
-   surah:n
-  }));
-
-  document.getElementById("readerStatus").innerText="মোট "+currentAyahs.length+"টি আয়াত";
-  renderAyahs();
- }catch(e){
-  document.getElementById("readerStatus").innerText="আয়াত লোড হয়নি। ইন্টারনেট পরীক্ষা করে আবার চেষ্টা করুন।";
- }
-}
-
-/* RENDER AYAH BY SELECTED MODE */
-function renderAyahs(){
- const box=document.getElementById("ayahList");
- if(!box)return;
- box.innerHTML="";
-
- currentAyahs.forEach((a,i)=>{
-  const div=document.createElement("div");
-  div.className="card ayah";
-
-  const title=document.createElement("div");
-  title.className="ayah-number";
-  title.textContent="আয়াত "+a.number;
-  div.appendChild(title);
-
-  if(readingMode==="all"||readingMode==="arabic"){
-   const ar=document.createElement("div");
-   ar.className="arabic";
-   ar.textContent=a.arabic;
-   div.appendChild(ar);
-  }
-
-  if(readingMode==="all"||readingMode==="pronunciation"){
-   const heading=document.createElement("p");
-   heading.className="small-note";
-   heading.textContent="বাংলা উচ্চারণ";
-   div.appendChild(heading);
-
-   const pronunciation=document.createElement("img");
-   pronunciation.className="pronunciation";
-   pronunciation.alt="বাংলা উচ্চারণ";
-   pronunciation.src="https://quranapien.sayed.app/images/bengaliP/"+a.surah+"/"+a.surah+"-"+a.number+".png";
-   pronunciation.onerror=function(){
-    this.style.display="none";
-    const note=document.createElement("p");
-    note.className="small-note";
-    note.textContent="এই আয়াতের বাংলা উচ্চারণের ছবি পাওয়া যায়নি।";
-    this.after(note);
-   };
-   div.appendChild(pronunciation);
-  }
-
-  if(readingMode==="all"||readingMode==="meaning"){
-   const meaning=document.createElement("p");
-   meaning.className="translation";
-   meaning.textContent="বাংলা অর্থ: "+a.bangla;
-   div.appendChild(meaning);
-
-   const speak=document.createElement("button");
-   speak.className="action secondary";
-   speak.textContent="🔊 বাংলা অর্থ শুনুন";
-   speak.onclick=()=>speakBangla(a.bangla);
-   div.appendChild(speak);
-  }
-
-  if(readingMode==="all"||readingMode==="arabic"){
-   const play=document.createElement("button");
-   play.className="action";
-   play.textContent="▶ আরবি শুনুন";
-   play.onclick=()=>playAyah(i);
-   div.appendChild(play);
-  }
-
-  box.appendChild(div);
- });
-}
-
-/* AUDIO */
-function playAyah(i){
- const a=currentAyahs[i];
- if(!a||!a.audio){alert("এই আয়াতের অডিও পাওয়া যায়নি");return;}
- stopAllAudio();
- arabicAudio.src=a.audio;
- arabicAudio.play().catch(()=>alert("অডিও চালানো যাচ্ছে না।"));
-}
-
-function playAllArabic(){
- if(!currentAyahs.length)return;
- stopAllAudio();
- const sequence=++audioSequence;
- let i=0;
-
- function next(){
-  if(sequence!==audioSequence||i>=currentAyahs.length)return;
-  const url=currentAyahs[i++].audio;
-  if(!url){next();return;}
-  arabicAudio.src=url;
-  arabicAudio.onended=next;
-  arabicAudio.play().catch(()=>{});
- }
- next();
-}
-
-function speakAllBangla(){
- stopAllAudio();
- if(!currentAyahs.length)return;
- if(!("speechSynthesis" in window)){
-  alert("আপনার ফোনে বাংলা অডিও সুবিধা নেই।");
-  return;
- }
-
- const sequence=++audioSequence;
- let i=0;
-
- function next(){
-  if(sequence!==audioSequence||i>=currentAyahs.length)return;
-
-  const u=new SpeechSynthesisUtterance(currentAyahs[i++].bangla);
-  u.lang="bn-BD";
-  u.rate=speechSpeed;
-  u.pitch=speechPitch;
-  const voice=getSelectedVoice();
-  if(voice)u.voice=voice;
-  u.onend=next;
-  u.onerror=next;
-  speechSynthesis.speak(u);
- }
- next();
-}
-
-function stopAllAudio(){
- audioSequence++;
- arabicAudio.pause();
- arabicAudio.onended=null;
- if("speechSynthesis" in window)speechSynthesis.cancel();
-}
-
-/* PRAYER TIMES */
-async function loadPrayer(){
- const city=document.getElementById("city").value.trim();
- const country=document.getElementById("country").value.trim();
- const status=document.getElementById("prayerStatus");
- const box=document.getElementById("prayerTimes");
-
- if(!city||!country){status.innerText="শহর ও দেশের নাম লিখুন";return;}
- status.innerText="সময়সূচি লোড হচ্ছে...";
- box.innerHTML="";
-
- try{
-  const url="https://api.aladhan.com/v1/timingsByCity?city="+
-   encodeURIComponent(city)+"&country="+encodeURIComponent(country)+"&method=1";
-  const response=await fetch(url);
-  const json=await response.json();
-  if(json.code!==200)throw new Error();
-
-  const t=json.data.timings;
-  const names={
-   Fajr:"ফজর",Sunrise:"সূর্যোদয়",Dhuhr:"যোহর",
-   Asr:"আসর",Maghrib:"মাগরিব",Isha:"এশা"
-  };
-
-  Object.keys(names).forEach(key=>{
-   const div=document.createElement("div");
-   div.className="prayer-time";
-   div.innerHTML=names[key]+"<b>"+t[key]+"</b>";
-   box.appendChild(div);
-  });
-  status.innerText="তারিখ: "+json.data.date.readable+" | "+city;
- }catch(e){
-  status.innerText="সময়সূচি পাওয়া যায়নি। শহরের নাম পরীক্ষা করুন।";
- }
-}
-
-/* START */
-loadSettings();
-loadSurahs();
+function showPage(id){const p=document.getElementById(id);if(!p)return;document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));p.classList.add("active");currentPage=id;window.scrollTo(0,0)}
+function openPage(id){if(id===currentPage)return;history.pushState({page:id},"","#"+id);showPage(id);if(id==="settings")refreshVoices()}
+window.addEventListener("popstate",e=>{showPage(e.state?.page||"home");stopAllAudio()});
+function setTheme(t){document.body.classList.remove("dark","green");if(t==="dark"||t==="green")document.body.classList.add(t);document.querySelectorAll(".theme-btn").forEach(b=>b.classList.remove("selected"));document.getElementById(t+"Btn")?.classList.add("selected")}
+function changeReaderMode(m){readingMode=m;document.getElementById("readerMode").value=m;document.getElementById("settingMode").value=m;renderAyahs()}
+function changeReadingSettings(){let a=arabicSize.value,b=banglaSize.value;document.documentElement.style.setProperty("--arabic-size",a+"px");document.documentElement.style.setProperty("--bangla-size",b+"px");arabicValue.textContent=a+"px";banglaValue.textContent=b+"px"}
+function resetReadingSettings(){arabicSize.value=30;banglaSize.value=17;changeReadingSettings()}
+function changeSpeechSpeed(){speechSpeed=+speechSpeedInput.value;speedValue.textContent=speechSpeed.toFixed(2)}
+function changeSpeechPitch(){speechPitch=+speechPitchInput.value;pitchValue.textContent=speechPitch.toFixed(1)}
+const speechSpeedInput=document.getElementById("speechSpeed"),speechPitchInput=document.getElementById("speechPitch");
+function refreshVoices(){if(!("speechSynthesis"in window))return;let sel=voiceSelect,old=selectedVoiceURI,vs=speechSynthesis.getVoices().filter(v=>v.lang?.toLowerCase().startsWith("bn"));sel.innerHTML='<option value="">ডিফল্ট বাংলা কণ্ঠ</option>';vs.forEach(v=>{let o=document.createElement("option");o.value=v.voiceURI;o.textContent=v.name+" ("+v.lang+")";sel.appendChild(o)});sel.value=old;voiceStatus.textContent=vs.length?"✓ "+vs.length+"টি বাংলা কণ্ঠ পাওয়া গেছে।":"বাংলা কণ্ঠ পাওয়া যায়নি। ফোনের TTS সেটিংসে বাংলা ভয়েস ইনস্টল করুন।"}
+function changeSelectedVoice(){selectedVoiceURI=voiceSelect.value}if("speechSynthesis"in window)speechSynthesis.onvoiceschanged=refreshVoices;
+function saveSettings(){try{let s={theme:document.body.classList.contains("dark")?"dark":document.body.classList.contains("green")?"green":"light",arabicSize:arabicSize.value,banglaSize:banglaSize.value,speechSpeed,speechPitch,voice:selectedVoiceURI,readingMode,city:settingCity.value,country:settingCountry.value};localStorage.setItem("islamSettings",JSON.stringify(s));city.value=s.city;country.value=s.country;settingsStatus.textContent="✓ আপনার সেটিংস সংরক্ষণ হয়েছে।"}catch(e){settingsStatus.textContent="সেটিংস সংরক্ষণ করা যায়নি।"}}
+function loadSettings(){let s={};try{s=JSON.parse(localStorage.getItem("islamSettings")||"{}")}catch(e){}setTheme(s.theme||"light");arabicSize.value=s.arabicSize||30;banglaSize.value=s.banglaSize||17;speechSpeedInput.value=s.speechSpeed||.85;speechPitchInput.value=s.speechPitch||1;settingCity.value=s.city||"Dhaka";settingCountry.value=s.country||"Bangladesh";speechSpeed=+(s.speechSpeed||.85);speechPitch=+(s.speechPitch||1);selectedVoiceURI=s.voice||"";readingMode=s.readingMode||"all";readerMode.value=settingMode.value=readingMode;changeReadingSettings();changeSpeechSpeed();changeSpeechPitch();city.value=s.city||"Dhaka";country.value=s.country||"Bangladesh";setTimeout(refreshVoices,300)}
+function resetAllSettings(){if(!confirm("সব সেটিংস আগের অবস্থায় ফিরিয়ে নিতে চান?"))return;localStorage.removeItem("islamSettings");loadSettings();settingsStatus.textContent="ডিফল্ট সেটিংস ফিরিয়ে আনা হয়েছে।"}
+function getSelectedVoice(){return speechSynthesis.getVoices().find(v=>v.voiceURI===selectedVoiceURI)||null}
+function speakBangla(t){stopAllAudio();if(!("speechSynthesis"in window)){alert("আপনার ফোনে Text-to-Speech সুবিধা নেই।");return}let u=new SpeechSynthesisUtterance(t);u.lang="bn-BD";u.rate=speechSpeed;u.pitch=speechPitch;let v=getSelectedVoice();if(v)u.voice=v;speechSynthesis.speak(u)}
+function testBanglaVoice(){speakBangla("আসসালামু আলাইকুম। ইসলাম বিডি অ্যাপে আপনাকে স্বাগতম। বাংলা অডিও পরীক্ষা করা হচ্ছে।")}
+async function getData(url){let r=await fetch(url);if(!r.ok)throw Error("Network error");let j=await r.json();if(j.code!==200)throw Error("Data error");return j.data}
+async function loadSurahs(){try{surahs=await getData(API+"/surah");showSurahs(surahs);status.textContent="মোট ১১৪টি সূরা"}catch(e){status.textContent="সূরার তালিকা লোড হয়নি। ইন্টারনেট পরীক্ষা করুন।"}}
+function showSurahs(items){surahList.innerHTML="";items.forEach(s=>{let d=document.createElement("div");d.className="card surah";let b=document.createElement("button");b.innerHTML="<b>"+s.number+". "+(bengaliNames[s.number-1]||s.name)+"</b><br><small>"+s.englishName+" • "+s.numberOfAyahs+" আয়াত</small>";b.onclick=()=>loadSurah(s.number);let ar=document.createElement("span");ar.textContent=s.name;ar.style.fontSize="21px";d.append(b,ar);surahList.appendChild(d)})}
+function filterSurah(){let q=search.value.trim().toLowerCase();showSurahs(surahs.filter(s=>(bengaliNames[s.number-1]||"").toLowerCase().includes(q)||s.englishName.toLowerCase().includes(q)||String(s.number)===q))}
+async function loadSurah(n){openPage("reader");stopAllAudio();surahTitle.textContent="সূরা "+(bengaliNames[n-1]||n);readerStatus.textContent="আয়াত ও বাংলা উচ্চারণ লোড হচ্ছে...";ayahList.innerHTML="";try{let d=await getData(API+"/surah/"+n+"/editions/quran-uthmani,bn.bengali,ar.alafasy");let ar=d[0].ayahs,bn=d[1].ayahs,au=d[2].ayahs;let pronunciationData=[];try{let pr=await fetch("https://quranapibn.sayed.app/json/"+n+".json");if(pr.ok)pronunciationData=await pr.json()}catch(e){}currentAyahs=ar.map((a,i)=>{let p=pronunciationData.find(x=>Number(x.ayah)===Number(a.numberInSurah));let imagePath=p?.images?.bengaliP||("/images/bengaliP/"+n+"/"+n+"-"+a.numberInSurah+".png");return {arabic:a.text,bangla:bn[i]?.text||"",audio:au[i]?.audio||"",pronunciation:"https://quranapibn.sayed.app"+imagePath,number:a.numberInSurah,surah:n}});readerStatus.textContent="মোট "+currentAyahs.length+"টি আয়াত • বাংলা উচ্চারণসহ";renderAyahs()}catch(e){readerStatus.textContent="আয়াত লোড হয়নি। ইন্টারনেট পরীক্ষা করে আবার চেষ্টা করুন।"}}
+function renderAyahs(){ayahList.innerHTML="";currentAyahs.forEach((a,i)=>{let d=document.createElement("div");d.className="card ayah";let no=document.createElement("div");no.className="ayah-number";no.textContent="আয়াত "+a.number;d.appendChild(no);
+if(readingMode==="all"||readingMode==="arabic"){let ar=document.createElement("div");ar.className="arabic";ar.textContent=a.arabic;d.appendChild(ar)}
+if(readingMode==="all"||readingMode==="pronunciation"){let h=document.createElement("p");h.className="small-note";h.textContent="বাংলা উচ্চারণ";d.appendChild(h);let img=document.createElement("img");img.className="pronunciation-image";img.alt="আয়াত "+a.number+"-এর বাংলা উচ্চারণ";img.loading="lazy";img.src=a.pronunciation;img.onerror=()=>{img.remove();let fallback=document.createElement("p");fallback.className="pronunciation-fallback";fallback.textContent="এই আয়াতের বাংলা উচ্চারণের ছবি এখন লোড হয়নি। ইন্টারনেট সংযোগ পরীক্ষা করুন।";d.insertBefore(fallback,d.querySelector(".translation")||d.lastChild)};d.appendChild(img)}
+if(readingMode==="all"||readingMode==="meaning"){let m=document.createElement("p");m.className="translation";m.textContent="বাংলা অর্থ: "+a.bangla;d.appendChild(m);let s=document.createElement("button");s.className="action secondary";s.textContent="🔊 বাংলা অর্থ শুনুন";s.onclick=()=>speakBangla(a.bangla);d.appendChild(s)}
+if(readingMode==="all"||readingMode==="arabic"){let p=document.createElement("button");p.className="action";p.textContent="▶ আরবি শুনুন";p.onclick=()=>playAyah(i);d.appendChild(p)}ayahList.appendChild(d)})}
+function playAyah(i){let a=currentAyahs[i];if(!a?.audio){alert("এই আয়াতের অডিও পাওয়া যায়নি");return}stopAllAudio();arabicAudio.src=a.audio;arabicAudio.play().catch(()=>alert("অডিও চালানো যাচ্ছে না।"))}
+function playAllArabic(){if(!currentAyahs.length)return;stopAllAudio();let seq=++audioSequence,i=0;function next(){if(seq!==audioSequence||i>=currentAyahs.length)return;let u=currentAyahs[i++].audio;if(!u){next();return}arabicAudio.src=u;arabicAudio.onended=next;arabicAudio.play().catch(()=>{})}next()}
+function speakAllBangla(){stopAllAudio();if(!currentAyahs.length)return;if(!("speechSynthesis"in window)){alert("আপনার ফোনে বাংলা অডিও সুবিধা নেই।");return}let seq=++audioSequence,i=0;function next(){if(seq!==audioSequence||i>=currentAyahs.length)return;let u=new SpeechSynthesisUtterance(currentAyahs[i++].bangla);u.lang="bn-BD";u.rate=speechSpeed;u.pitch=speechPitch;let v=getSelectedVoice();if(v)u.voice=v;u.onend=next;u.onerror=next;speechSynthesis.speak(u)}next()}
+function stopAllAudio(){audioSequence++;arabicAudio.pause();arabicAudio.onended=null;if("speechSynthesis"in window)speechSynthesis.cancel()}
+async function loadPrayer(){let c=city.value.trim(),co=country.value.trim();if(!c||!co){prayerStatus.textContent="শহর ও দেশের নাম লিখুন";return}prayerStatus.textContent="সময়সূচি লোড হচ্ছে...";prayerTimes.innerHTML="";try{let u="https://api.aladhan.com/v1/timingsByCity?city="+encodeURIComponent(c)+"&country="+encodeURIComponent(co)+"&method=1",r=await fetch(u),j=await r.json();if(j.code!==200)throw Error();let t=j.data.timings,n={Fajr:"ফজর",Sunrise:"সূর্যোদয়",Dhuhr:"যোহর",Asr:"আসর",Maghrib:"মাগরিব",Isha:"এশা"};Object.keys(n).forEach(k=>{let d=document.createElement("div");d.className="prayer-time";let b=document.createElement("b");b.textContent=t[k];d.append(n[k],b);prayerTimes.appendChild(d)});prayerStatus.textContent="তারিখ: "+j.data.date.readable+" | "+c}catch(e){prayerStatus.textContent="সময়সূচি পাওয়া যায়নি। শহরের নাম পরীক্ষা করুন।"}}
+loadSettings();loadSurahs();
 </script>
-
 </body>
 </html>
